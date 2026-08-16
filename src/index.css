@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --accent: #F59E0B;
+    --accent-rgb: 245, 158, 11;
+    --chai-terracotta: #C2410C;
+    --scooter-blue: #38BDF8;
+  }
+
+  body {
+    background-color: #0c0a09;
+    color: #f5f5f4;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Background Hero Responsive Switch with Warm Retro Tapri Golden Tint */
+.hero-bg {
+  background-image: linear-gradient(180deg, rgba(12, 10, 9, 0.12) 0%, rgba(12, 10, 9, 0.02) 45%, rgba(12, 10, 9, 0.55) 100%), url('/bg/scene-wide.jpg');
+  background-position: center 32%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: linear-gradient(180deg, rgba(12, 10, 9, 0.15) 0%, rgba(12, 10, 9, 0.02) 45%, rgba(12, 10, 9, 0.6) 100%), url('/bg/scene-tall.jpg');
+    background-position: center center;
+  }
+}
+
+/* Retro Transistor Radio Chassis & Mesh */
+.retro-radio-chassis {
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: linear-gradient(180deg, rgba(30, 24, 20, 0.94) 0%, rgba(16, 13, 11, 0.97) 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(254, 243, 199, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+}
+
+.radio-speaker-grille {
+  background-image: radial-gradient(circle, rgba(254, 243, 199, 0.15) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Film & Tape Grain Overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* Keyframe animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes colon-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-colon {
+  animation: colon-blink 1s steps(1) infinite;
+}
+
+.animate-float {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+/* Safe area padding utilities */
+.safe-top-corner {
+  top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-left-corner {
+  left: max(1rem, env(safe-area-inset-left));
+}
+
+.safe-right-corner {
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+.safe-bottom-corner {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* 2D Retro Chai Tapri Warm Glass & Radio Panels */
+.glass-pill {
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  background: linear-gradient(180deg, rgba(28, 25, 23, 0.88) 0%, rgba(12, 10, 9, 0.95) 100%);
+  backdrop-filter: blur(36px) saturate(1.7);
+  -webkit-backdrop-filter: blur(36px) saturate(1.7);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(254, 243, 199, 0.15);
+}
+
+.glass-pill-subtle {
+  border: 1px solid rgba(254, 243, 199, 0.14);
+  background: linear-gradient(180deg, rgba(28, 25, 23, 0.72) 0%, rgba(12, 10, 9, 0.82) 100%);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(254, 243, 199, 0.1);
+}
+
+/* Retro Chai Tapri 2D Wooden/Chalkboard Badge */
+.tapri-tag {
+  background: rgba(12, 10, 9, 0.85);
+  border: 1px dashed rgba(245, 158, 11, 0.4);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.6);
+}
